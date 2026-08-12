@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Structure"
+  short_description: "Validate product hierarchies and BOMs"
+  default_prompt: "Use $product-structure to define and validate a mechanical product hierarchy and generate its engineering BOM."
