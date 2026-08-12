@@ -23,6 +23,7 @@ models/
 ├── drawings/
 │   └── dxf/               2D DXF fixtures (generators + imported files)
 ├── implicits/             browser-native implicit CAD (.implicit.js)
+├── product-structure/     versioned product definitions with referenced CAD
 └── robots/                imported robot fixtures with URDF/SRDF
     └── elrobot/ lekiwi/ openarm/ so101/ tom/
 ```
@@ -86,6 +87,8 @@ git lfs pull --include="models/**" --exclude=""
 
 - Keep canonical sources (`*.py`, `*.implicit.js`, `*.urdf`, `*.srdf`, and docs)
   readable in normal Git.
+- Keep versioned product-structure definitions as `*.product.json`; this is an
+  authoritative engineering source suffix, not generic sidecar metadata.
 - Keep durable generated fixtures (`*.step`, `*.stl`, `*.3mf`, `*.glb`, and
   `*.dxf`) in Git LFS.
 - Do not commit supplementary media or sidecar metadata such as `*.png`,

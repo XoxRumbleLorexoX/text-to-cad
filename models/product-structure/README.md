@@ -23,7 +23,6 @@ claims.
 Regenerate an explicit source with the CAD skill launcher, for example:
 
 ```bash
-/tmp/text-to-cad-product-structure-venv/bin/python \
-  skills/cad/scripts/gen \
+python skills/cad/scripts/gen \
   models/product-structure/motor-drive-module/cad/motor.step.py --write
 ```
