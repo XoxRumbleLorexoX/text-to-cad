@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "product": {
+    "id": "DRV-000",
+    "name": "Reference Motor Drive Module",
+    "revision": "A"
+  },
+  "root": "DRV-ASM-001",
+  "parts": [
+    {
+      "id": "COTS-MOTOR-001",
+      "name": "Reference Motor",
+      "revision": "A",
+      "classification": "cots",
+      "cad": {
+        "source": "cad/motor.step.py",
+        "step": "cad/motor.step"
+      },
+      "interfaces": {
+        "output_shaft": {
+          "type": "rotary_shaft",
+          "diameter": "8 mm",
+          "axis": "Z"
+        }
+      }
+    },
+    {
+      "id": "DRV-SHAFT-001",
+      "name": "Drive Shaft",
+      "revision": "A",
+      "classification": "manufactured",
+      "material": {
+        "name": "AISI 4140 steel"
+      },
+      "cad": {
+        "source": "cad/shaft.step.py",
+        "step": "cad/shaft.step"
+      },
+      "interfaces": {
+        "input_shaft": {
+          "type": "rotary_shaft",
+          "diameter": "8 mm",
+          "axis": "Z"
+        },
+        "output_shaft": {
+          "type": "rotary_shaft",
+          "diameter": "8 mm",
+          "axis": "Z"
+        }
+      }
+    },
+    {
+      "id": "COTS-BRG-608",
+      "name": "608 Bearing",
+      "revision": "A",
+      "classification": "cots",
+      "cad": {
+        "source": "cad/bearing.step.py",
+        "step": "cad/bearing.step"
+      },
+      "interfaces": {
+        "bore": {
+          "type": "rotary_shaft",
+          "diameter": "8 mm",
+          "axis": "Z"
+        },
+        "outer_race": {
+          "type": "cylindrical_mount",
+          "diameter": "24 mm",
+          "axis": "Z"
+        }
+      }
+    },
+    {
+      "id": "DRV-HSG-001",
+      "name": "Bearing Housing",
+      "revision": "A",
+      "classification": "manufactured",
+      "material": {
+        "name": "Aluminium 6061-T6"
+      },
+      "cad": {
+        "source": "cad/housing.step.py",
+        "step": "cad/housing.step"
+      },
+      "interfaces": {
+        "front_bearing_seat": {
+          "type": "cylindrical_mount",
+          "diameter": "24.4 mm",
+          "axis": "Z"
+        },
+        "rear_bearing_seat": {
+          "type": "cylindrical_mount",
+          "diameter": "24.4 mm",
+          "axis": "Z"
+        },
+        "mounting_face": {
+          "type": "planar_mount",
+          "axis": "-Z"
+        }
+      }
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "DRV-SUP-001",
+      "name": "Bearing Support",
+      "revision": "A",
+      "interfaces": {
+        "input_shaft": {
+          "type": "rotary_shaft",
+          "diameter": "8 mm",
+          "axis": "Z"
+        },
+        "mounting_face": {
+          "type": "planar_mount",
+          "axis": "-Z"
+        }
+      },
+      "components": [
+        {
+          "name": "housing",
+          "ref": "DRV-HSG-001",
+          "quantity": 1,
+          "revision": "A"
+        },
+        {
+          "name": "front_bearing",
+          "ref": "COTS-BRG-608",
+          "quantity": 1,
+          "revision": "A"
+        },
+        {
+          "name": "rear_bearing",
+          "ref": "COTS-BRG-608",
+          "quantity": 1,
+          "revision": "A"
+        }
+      ],
+      "connections": [
+        {
+          "from": "housing.front_bearing_seat",
+          "to": "front_bearing.outer_race"
+        },
+        {
+          "from": "housing.rear_bearing_seat",
+          "to": "rear_bearing.outer_race"
+        }
+      ]
+    },
+    {
+      "id": "DRV-ASM-001",
+      "name": "Motor Drive Assembly",
+      "revision": "A",
+      "interfaces": {
+        "mounting_face": {
+          "type": "planar_mount",
+          "axis": "-Z"
+        },
+        "output_shaft": {
+          "type": "rotary_shaft",
+          "diameter": "8 mm",
+          "axis": "Z"
+        }
+      },
+      "components": [
+        {
+          "name": "motor",
+          "ref": "COTS-MOTOR-001",
+          "quantity": 1,
+          "revision": "A"
+        },
+        {
+          "name": "shaft",
+          "ref": "DRV-SHAFT-001",
+          "quantity": 1,
+          "revision": "A"
+        },
+        {
+          "name": "bearing_support",
+          "ref": "DRV-SUP-001",
+          "quantity": 1,
+          "revision": "A"
+        }
+      ],
+      "connections": [
+        {
+          "from": "motor.output_shaft",
+          "to": "shaft.input_shaft"
+        },
+        {
+          "from": "shaft.output_shaft",
+          "to": "bearing_support.input_shaft"
+        }
+      ]
+    }
+  ]
+}
